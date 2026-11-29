@@ -350,7 +350,7 @@ public class OrderServiceImplTest {
         verify(orderDao, never()).save(any());
     }
 
-    // ---------- Partición inválida: número de entradas no positivo (falla, issue #1) ----------
+    // ---------- Partición inválida: número de entradas no positivo (falla, issue #13) ----------
 
     // Valor frontera: 0 entradas
     @Test
