@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -225,6 +226,7 @@ public class MovieControllerIntegrationTest extends ControllerIntegrationTestBas
     /* Rendimiento / Requisito no funcional: Comprobación de que el tiempo medio de GET /movies/billboard/{day},
      * con una cartelera de 5 películas y 4 sesiones por película, está por debajo del umbral */
     @Test
+    @Tag("performance")
     public void testViewBillboardRequestAverageTimeIsBelowThreshold() throws Exception {
         LocalDate day = LocalDate.now().plusDays(2);
         for (int i = 0; i < PERFORMANCE_MOVIES; i++) {

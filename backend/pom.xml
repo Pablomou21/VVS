@@ -42,7 +42,7 @@
         <archunit.version>1.3.0</archunit.version>
         <jetm.version>1.2.3</jetm.version>
         <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
-        <spotbugs.plugin.version>4.8.6.6</spotbugs.plugin.version>
+        <spotbugs.plugin.version>4.10.5.0</spotbugs.plugin.version>
         <jacoco.plugin.version>0.8.14</jacoco.plugin.version>
         <pitest.plugin.version>1.17.4</pitest.plugin.version>
         <pitest.junit5.version>1.2.1</pitest.junit5.version>
@@ -262,6 +262,10 @@
                     <configLocation>sun_checks.xml</configLocation>
                     <consoleOutput>true</consoleOutput>
                     <failsOnError>false</failsOnError>
+                    <failOnViolation>false</failOnViolation>
+                    <!-- Solo el código de producción -->
+                    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+                    <linkXRef>false</linkXRef>
                 </configuration>
             </plugin>
 
@@ -270,6 +274,17 @@
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
                 <version>${spotbugs.plugin.version}</version>
+                <configuration>
+                    <!-- Análisis más exhaustivo y todos los niveles de prioridad (también los de baja confianza) -->
+                    <effort>Max</effort>
+                    <threshold>Low</threshold>
+                    <xmlOutput>true</xmlOutput>
+                    <!-- Solo el código de producción -->
+                    <includeTests>false</includeTests>
+                    <!-- spotbugs:check informa de los hallazgos sin romper el build: se analizan y se convierten
+                         en tests o issues (ver SPOTBUGS_ANALYSIS.md) -->
+                    <failOnError>false</failOnError>
+                </configuration>
             </plugin>
 
             <!-- JaCoCo: coverage measurement -->
@@ -312,12 +327,41 @@
                     </dependency>
                 </dependencies>
                 <configuration>
+                    <!-- Código que se muta: modelo (entidades, servicios, excepciones) y capa REST
+                         (controladores, DTOs/conversores, JWT y seguridad). Application solo arranca Spring. -->
                     <targetClasses>
                         <param>es.udc.paproject.backend.model.*</param>
+                        <param>es.udc.paproject.backend.rest.*</param>
                     </targetClasses>
+                    <!-- Tests que se ejecutan contra cada mutante: todos los del backend (unidad e integración).
+                         Antes apuntaba a es.udc.paproject.backend.test.*, un paquete que no existe, así que PIT
+                         no encontraba ningún test. -->
                     <targetTests>
-                        <param>es.udc.paproject.backend.test.*</param>
+                        <param>es.udc.paproject.backend.*</param>
                     </targetTests>
+                    <!-- Se excluyen los tests de rendimiento JETM (@Tag("performance")): repiten 60 veces la
+                         operación (lentitud x nº de mutantes) y un mutante que solo hace el código más lento
+                         podría superar el umbral y contarse como "matado" sin que ningún test funcional lo
+                         detecte, inflando la puntuación de mutación. -->
+                    <excludedGroups>
+                        <param>performance</param>
+                    </excludedGroups>
+                    <!-- ArchUnit no ejecuta el código de producción (analiza el bytecode), así que no puede matar
+                         mutantes; excluirlo solo ahorra tiempo. -->
+                    <excludedTestClasses>
+                        <param>es.udc.paproject.backend.ArchitectureTest</param>
+                    </excludedTestClasses>
+                    <!-- Los tests que fallan a propósito (detectan bugs ya reportados en issues) harían que PIT se
+                         negase a ejecutarse ("tests did not pass without mutation"); se ignoran para el análisis. -->
+                    <skipFailingTests>true</skipFailingTests>
+                    <!-- Spring + BD real: un hilo para que los tests de integración no compartan la BD a la vez -->
+                    <threads>1</threads>
+                    <timeoutConstant>10000</timeoutConstant>
+                    <timestampedReports>false</timestampedReports>
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>XML</param>
+                    </outputFormats>
                 </configuration>
             </plugin>
 

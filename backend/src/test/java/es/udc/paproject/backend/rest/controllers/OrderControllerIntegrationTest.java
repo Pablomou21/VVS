@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageRequest;
 import static org.springframework.http.HttpHeaders.AUTHORIZATION;
@@ -481,6 +482,7 @@ public class OrderControllerIntegrationTest extends ControllerIntegrationTestBas
      * en 50 compras medidas tras 10 de calentamiento, está por debajo del umbral. La petición medida es una compra válida,
      * cuyo resultado correcto (HTTP 200) ya comprueba testBuyTicketsSuccessReturnsOk */
     @Test
+    @Tag("performance")
     public void testBuyTicketsRequestAverageTimeIsBelowThreshold() throws Exception {
         Room bigRoom = createRoom(PERFORMANCE_ROOM_CAPACITY);
         Session bigSession = createSession(movie, bigRoom, LocalDate.now().plusDays(1).atTime(18, 0));
