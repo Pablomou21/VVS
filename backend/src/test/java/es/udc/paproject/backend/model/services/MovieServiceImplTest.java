@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -427,6 +428,7 @@ public class MovieServiceImplTest {
     // Rendimiento: tiempo medio de viewBillboard cuando el DAO simulado devuelve 5 películas con 4 sesiones cada una,
     // ya ordenadas por título y fecha, de modo que se mide la agrupación de sesiones en entradas de cartelera
     @Test
+    @Tag("performance")
     public void viewBillboardAverageTimeIsBelowThreshold() throws Exception {
         List<Session> sessions = new ArrayList<>();
         for (long i = 0; i < 5; i++) {

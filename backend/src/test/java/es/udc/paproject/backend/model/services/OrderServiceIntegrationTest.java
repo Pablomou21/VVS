@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -356,6 +357,7 @@ public class OrderServiceIntegrationTest {
     /* Rendimiento / Requisito no funcional: Comprobación de que el tiempo medio de buyTickets contra la BD real,
      * en 50 compras medidas tras 10 de calentamiento, está por debajo del umbral */
     @Test
+    @Tag("performance")
     public void testBuyTicketsAverageTimeIsBelowThreshold() throws Exception {
         Room bigRoom = roomDao.save(new Room("Big Room", PERFORMANCE_ROOM_CAPACITY));
         Session bigSession = sessionDao.save(new Session(session.getMovie(), bigRoom,
@@ -373,6 +375,7 @@ public class OrderServiceIntegrationTest {
     /* Rendimiento / Requisito no funcional: Comprobación de que el tiempo medio de findUserOrders contra la BD real,
      * con un historial de 30 compras y páginas de 10, está por debajo del umbral */
     @Test
+    @Tag("performance")
     public void testFindUserOrdersAverageTimeIsBelowThreshold() throws Exception {
         for (int i = 0; i < PERFORMANCE_ORDER_HISTORY_SIZE; i++) {
             orderDao.save(new Order(1, session, "1234567812345678", LocalDateTime.now().minusMinutes(i), user));

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -266,6 +267,7 @@ public class UserServiceIntegrationTest {
     /* Rendimiento / Requisito no funcional: Comprobación de que el tiempo medio de login contra la BD real
      * (búsqueda del usuario y verificación BCrypt de la contraseña) está por debajo del umbral */
     @Test
+    @Tag("performance")
     public void testLoginAverageTimeIsBelowThreshold() throws Exception {
         userService.signUp(createTestUser("john"));
         flushAndClear();

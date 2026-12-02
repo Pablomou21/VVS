@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -308,6 +309,7 @@ public class MovieServiceIntegrationTest {
     /* Rendimiento / Requisito no funcional: Comprobación de que el tiempo medio de viewBillboard contra la BD real,
      * con una cartelera de 5 películas y 4 sesiones por película, está por debajo del umbral */
     @Test
+    @Tag("performance")
     public void testViewBillboardAverageTimeIsBelowThreshold() throws Exception {
         LocalDate day = LocalDate.now().plusDays(2);
         for (int i = 0; i < PERFORMANCE_MOVIES; i++) {

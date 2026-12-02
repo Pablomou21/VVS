@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -325,6 +326,7 @@ public class UserServiceImplTest {
 
     // Rendimiento: tiempo medio de login con credenciales correctas, con el DAO y el cifrado simulados
     @Test
+    @Tag("performance")
     public void loginAverageTimeIsBelowThreshold() throws Exception {
         User user = randomUser();
         when(userDao.findByUserName(user.getUserName())).thenReturn(Optional.of(user));

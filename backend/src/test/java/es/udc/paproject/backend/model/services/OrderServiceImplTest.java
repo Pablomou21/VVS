@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -625,6 +626,7 @@ public class OrderServiceImplTest {
 
     // Rendimiento: tiempo medio de buyTickets, 50 compras medidas tras 10 de calentamiento, en una sesión con plazas de sobra
     @Test
+    @Tag("performance")
     public void buyTicketsAverageTimeIsBelowThreshold() throws Exception {
         userAndSessionExist(futureSession(1000));
         when(orderDao.save(any())).thenReturn(new Order());
@@ -637,6 +639,7 @@ public class OrderServiceImplTest {
 
     // Rendimiento: tiempo medio de findUserOrders con una página de 10 pedidos devuelta por el DAO simulado
     @Test
+    @Tag("performance")
     public void findUserOrdersAverageTimeIsBelowThreshold() throws Exception {
         Long userId = randomId();
         List<Order> orders = Collections.nCopies(10, order(LocalDateTime.now().plusDays(1), false));
