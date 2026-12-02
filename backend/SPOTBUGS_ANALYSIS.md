@@ -50,14 +50,14 @@ SpotBugs es una herramienta de análisis **estático, de caja blanca y funcional
 El caso no es teórico: `JwtGeneratorImpl.getInfo` lanza `ClassCastException` con los `userId` mayores que `Integer.MAX_VALUE` (bug detectado por `JwtGeneratorImplTest.getInfoReturnsUserIdLargerThanInteger`). Por culpa de este `catch`, ese usuario recibiría 401 con un token válido y nadie vería el error real.
 
 - Test (falla): `JwtFilterTest.internalErrorReadingTokenIsNotReportedAsUnauthorized`.
-- Issue: *(pendiente de abrir)*.
+- Issue: [#34](https://github.com/Pablomou21/VVS/issues/34).
 
 ### 2. `Block` no es inmutable aunque lo parece (`EI_EXPOSE_REP2`)
 
 `Block` no tiene setters y define `equals`/`hashCode`, así que se usa como un valor inmutable. Pero el constructor guarda la lista que recibe sin copiarla: si quien la creó modifica después la lista, el bloque cambia, y con él su `hashCode`.
 
 - Test (falla): `BlockTest.blockIsNotModifiedWhenOriginalListChanges`.
-- Issue: *(pendiente de abrir)*.
+- Issue: [#35](https://github.com/Pablomou21/VVS/issues/35).
 
 ## Hallazgos que SpotBugs no detecta
 

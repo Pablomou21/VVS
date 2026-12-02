@@ -56,7 +56,7 @@ Algunas reglas no son aplicables al proyecto:
 Los cinco conversores son clases de utilidad con solo métodos estáticos. `OrderConversor`, `UserConversor` y `BillboardEntryConversor` ocultan su constructor (`private`), pero `MovieConversor` y `SessionConversor` lo dejan público, así que se pueden crear instancias que no tienen sentido. Es una incoherencia de diseño dentro de la misma capa.
 
 - Tests (fallan): `MovieConversorTest.constructorIsPrivate` y `SessionConversorTest.constructorIsPrivate`.
-- Issue: *(pendiente de abrir)*.
+- Issue: [#36](https://github.com/Pablomou21/VVS/issues/36).
 
 ### 2. Los ficheros de mensajes no tienen las mismas claves (`Translation`)
 
@@ -66,6 +66,6 @@ Checkstyle compara `messages_es`, `messages_en` y `messages_gl`:
 - Tampoco existe `messages.properties`, el fichero por defecto para idiomas no soportados.
 
 - Test (falla): `MessagesPropertiesTest.galicianAndSpanishHaveSameKeys`.
-- Issue: *(pendiente de abrir)*.
+- Issue: [#37](https://github.com/Pablomou21/VVS/issues/37).
 
 Esta regla no detecta la falta de `project.entities.movie`, porque esa clave falta en los tres ficheros y por tanto no hay diferencia entre ellos. Ese bug se detectó con `MovieControllerTest` y se confirma con `MessagesPropertiesTest.everyEntityNameUsedByServicesIsTranslated`.
