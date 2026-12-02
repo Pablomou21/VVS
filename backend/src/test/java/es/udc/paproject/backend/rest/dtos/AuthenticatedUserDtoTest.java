@@ -47,12 +47,20 @@ public class AuthenticatedUserDtoTest {
         assertSame(USER, dto.getUserDto());
     }
 
-    // El usuario se serializa en el campo "user" (es lo que espera el frontend), no en "userDto"
+    // El usuario se serializa en el campo "user" (es lo que espera el frontend)
     @Test
     public void userIsSerializedAsUserField() throws Exception {
         String json = new ObjectMapper().writeValueAsString(new AuthenticatedUserDto("token", USER));
 
-        assertThat(json).contains("\"user\":{").doesNotContain("userDto");
+        assertThat(json).contains("\"user\":{");
+    }
+
+    // El nombre del getter (getUserDto) no aparece en el JSON: @JsonProperty lo sustituye por "user"
+    @Test
+    public void userIsNotSerializedAsUserDtoField() throws Exception {
+        String json = new ObjectMapper().writeValueAsString(new AuthenticatedUserDto("token", USER));
+
+        assertThat(json).doesNotContain("userDto");
     }
 
 }
