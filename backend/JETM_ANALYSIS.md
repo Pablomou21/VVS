@@ -11,7 +11,9 @@ JETM (*Java Execution Time Measurement*) solo mide: crea puntos de medida alrede
 - Comando para obtener las mediciones:
   `mvn test -Dtest='*Test#*AverageTime*' | grep "\[JETM\]"`
 - JETM: `1.2.3` (`fm.void.jetm:jetm`, ámbito `test`).
-- Utilidad común: `src/test/java/es/udc/paproject/backend/testutil/PerformanceMeter.java`. Está en el paquete `testutil`, fuera del `targetTests` de PIT (`es.udc.paproject.backend.test.*`).
+- Utilidad común: `src/test/java/es/udc/paproject/backend/testutil/PerformanceMeter.java`.
+- Los 10 tests de rendimiento llevan `@Tag("performance")`, y PIT los excluye con `excludedGroups` (ver `PIT_ANALYSIS.md`): repiten cada operación 60 veces, y un mutante que solo hiciese el código más lento podría superar el umbral y contarse como "matado" sin que ningún test funcional lo detectase.
+- Para ejecutar solo los tests de rendimiento también se puede filtrar por la etiqueta: `mvn test -Dgroups=performance`.
 - Procedimiento de cada prueba:
   1. **Calentamiento:** 10 ejecuciones sin medir, para que no penalicen la compilación JIT, la inicialización de Hibernate ni el pool de conexiones.
   2. **Medición:** 50 ejecuciones, cada una dentro de un `EtmPoint`.
