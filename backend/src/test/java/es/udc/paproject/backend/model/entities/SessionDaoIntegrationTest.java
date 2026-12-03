@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @ActiveProfiles("test")
-public class SessionDaoTest {
+public class SessionDaoIntegrationTest {
 
     @Autowired
     private SessionDao sessionDao;
