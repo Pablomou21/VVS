@@ -30,7 +30,7 @@ import net.jqwik.api.Arbitraries;
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @ActiveProfiles("test")
-public class OrderDaoTest {
+public class OrderDaoIntegrationTest {
 
     private static final int PAGE_SIZE = 20;
 
